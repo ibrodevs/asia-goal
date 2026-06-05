@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC ASIAGOAL | Future of Kyrgyz Football</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        :root {
+            /* UEFA Premium Palette (OKLch) */
+            --bg: oklch(14.87% 0.04 256.45); /* #0f172a */
+            --bg-glass: oklch(14.87% 0.04 256.45 / 0.8);
+            --primary: oklch(45.54% 0.231 259.66); /* #1a56db */
+            --primary-glow: oklch(45.54% 0.231 259.66 / 0.5);
+            --accent: oklch(74.65% 0.201 84.81); /* #f59e0b - Gold */
+            --accent-glow: oklch(74.65% 0.201 84.81 / 0.4);
+            --white: oklch(100% 0 0);
+            --text-muted: oklch(70% 0.02 250);
+            --border: oklch(100% 0 0 / 0.1);
+            
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --transition-snappy: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-smooth: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { background-color: var(--bg); color: var(--white); font-family: var(--font-main); overflow-x: hidden; line-height: 1.5; scroll-behavior: smooth; }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* --- EPIC TYPOGRAPHY --- */
+        .section-title { font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.06em; margin-bottom: 4rem; position: relative; font-style: italic; line-height: 0.85; }
+        .section-title span { color: var(--primary); -webkit-text-stroke: 1px var(--white); color: transparent; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 0; width: 100px; height: 6px; background: var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
+        
+        .btn { 
+            display: inline-flex; align-items: center; justify-content: center; padding: 1.2rem 3rem; 
+            font-weight: 900; text-transform: uppercase; text-decoration: none; border-radius: 4px; 
+            transition: var(--transition-snappy); cursor: pointer; letter-spacing: 0.15em; font-size: 0.8rem; 
+            position: relative; overflow: hidden; border: none; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); 
+        }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 0 30px var(--primary-glow); }
+        .btn-primary:hover { transform: scale(1.05) skew(-5deg); box-shadow: 0 0 50px var(--primary); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--bg); }
+        .btn-disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+        /* --- NAVIGATION --- */
+        nav { position: fixed; top: 0; width: 100%; z-index: 2000; padding: 2.5rem 0; transition: var(--transition-smooth); }
+        nav.scrolled { background: var(--bg-glass); backdrop-filter: blur(30px); padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 900; color: var(--white); text-decoration: none; text-transform: uppercase; font-style: italic; letter-spacing: -2px; }
+        .logo span { color: var(--accent); }
+        
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.5; transition: 0.3s; }
+        .nav-links a:hover { opacity: 1; color: var(--primary); }
+
+        /* Burger */
+        .burger { display: none; background: none; border: none; cursor: pointer; z-index: 3000; padding: 10px; }
+        .burger span { display: block; width: 30px; height: 2px; background: white; margin: 6px 0; transition: 0.3s; }
+        .mobile-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; transform: translateX(100%); transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .mobile-overlay.active { transform: translateX(0); }
+        .mobile-overlay a { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; color: white; text-decoration: none; font-style: italic; }
+
+        /* --- HERO --- */
+        .hero { height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; background: #000; }
+        .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; filter: saturate(1.4) brightness(0.7); }
+        .hero-overlay { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at 15% 50%, var(--primary-glow) 0%, transparent 60%), linear-gradient(to top, var(--bg) 0%, transparent 40%); }
+        .hero-content { position: relative; z-index: 10; width: 100%; }
+        .hero-kicker { font-size: 1.1rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6em; margin-bottom: 2rem; display: block; animation: fadeInRight 1s ease; }
+        .hero h1 { font-size: clamp(4rem, 15vw, 10rem); font-weight: 900; line-height: 0.8; text-transform: uppercase; letter-spacing: -0.07em; margin-bottom: 3rem; font-style: italic; animation: fadeInUp 1.2s ease 0.2s both; }
+        .hero h1 span { color: var(--primary); -webkit-text-stroke: 1px var(--white); color: transparent; }
+        .hero p { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 4rem; max-width: 650px; animation: fadeInUp 1.2s ease 0.4s both; }
+
+        /* --- MATCH CENTER CALENDAR --- */
+        .match-center { padding: 10rem 0; background: linear-gradient(to bottom, transparent, rgba(26, 86, 219, 0.03), transparent); }
+        .next-match-banner { background: var(--bg-glass); border: 1px solid var(--primary); padding: 4rem; margin-bottom: 5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4rem; position: relative; overflow: hidden; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+        .next-match-banner::before { content: 'NEXT MATCH'; position: absolute; top: -2rem; left: 50%; transform: translateX(-50%); font-size: 10rem; font-weight: 900; opacity: 0.03; font-style: italic; pointer-events: none; }
+        
+        .team-hero { text-align: center; }
+        .team-hero img { width: 120px; height: 120px; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(255,255,255,0.2)); }
+        .team-name { font-size: 2rem; font-weight: 900; text-transform: uppercase; font-style: italic; }
+        
+        .match-details { text-align: center; z-index: 5; }
+        .match-vs { font-size: 4rem; font-weight: 900; font-style: italic; color: var(--accent); margin: 1rem 0; }
+        .countdown { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; }
+        .count-box { background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px; min-width: 80px; }
+        .count-num { display: block; font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+        .count-lab { font-size: 0.6rem; text-transform: uppercase; opacity: 0.5; letter-spacing: 0.1em; }
+
+        .calendar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .cal-card { background: var(--bg-glass); border: 1px solid var(--border); padding: 2rem; transition: 0.4s; position: relative; }
+        .cal-card:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(26, 86, 219, 0.05); }
+        .cal-date { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1.5rem; display: block; letter-spacing: 0.2em; }
+        .cal-fixture { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .cal-score { font-size: 1.8rem; font-weight: 900; font-style: italic; padding: 0.2rem 1rem; background: rgba(0,0,0,0.3); border-radius: 4px; }
+        .win { color: #4ade80; }
+        .loss { color: #f87171; }
+        .cal-foot { border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+
+        /* --- CARDS & GRIDS --- */
+        .glass-card { background: var(--bg-glass); backdrop-filter: blur(25px); border: 1px solid var(--border); padding: 3.5rem; transition: var(--transition-snappy); border-radius: 2px; }
+        .glass-card:hover { border-color: var(--primary); transform: translateY(-15px); box-shadow: 0 40px 80px -20px var(--primary-glow); }
+        
+        .player-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .player-card { position: relative; height: 550px; overflow: hidden; background: #000; border-bottom: 4px solid var(--primary); }
+        .player-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.8); transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .player-card:hover .player-img { filter: grayscale(0) brightness(1.1); transform: scale(1.15); }
+        .player-info { position: absolute; bottom: 0; width: 100%; padding: 3rem; background: linear-gradient(to top, var(--bg) 40%, transparent); }
+        .player-num { position: absolute; top: 1rem; right: 2rem; font-size: 6rem; font-weight: 900; font-style: italic; color: var(--accent); opacity: 0.15; line-height: 1; pointer-events: none; }
+
+        /* --- REVEAL --- */
+        .reveal { opacity: 0; transform: translateY(60px); transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- SPONSORS --- */
+        .sponsor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .sponsor-item { height: 150px; background: var(--bg-glass); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; transition: 0.3s; filter: grayscale(1); opacity: 0.5; cursor: pointer; }
+        .sponsor-item:hover { filter: grayscale(0); opacity: 1; border-color: var(--accent); background: rgba(245, 158, 11, 0.05); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .burger { display: block; }
+            .hero h1 { font-size: 5rem; }
+            .next-match-banner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; text-align: center; }
+            .match-vs { font-size: 3rem; }
+            section { padding: 6rem 0 !important; }
+            .container { padding: 0 1.5rem; }
+            .section-title { font-size: 3.5rem; }
+            div[style*="grid-template-columns: 1.2fr 1fr"] { grid-template-columns: 1fr !important; gap: 4rem !important; }
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">ASIAGOAL<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about">Клуб</a>
+                <a href="#men">Команда</a>
+                <a href="#academy">Академия</a>
+                <a href="#matches">Матчи</a>
+                <a href="#sponsors">Партнеры</a>
+            </div>
+            <button class="burger" id="burgerBtn">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#matches" class="btn btn-primary" style="padding: 0.8rem 2rem; clip-path: none; border-radius: 4px; display: var(--disp-desktop, flex);">Tickets</a>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#about">Клуб</a>
+        <a href="#men">Команда</a>
+        <a href="#academy">Академия</a>
+        <a href="#matches">Матчи</a>
+        <a href="#sponsors">Партнеры</a>
+    </div>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-football-player-kicking-a-ball-in-the-stadium-1425-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-kicker">Premium Football Brand</span>
+                <h1>Future of<br><span>Asiagoal</span></h1>
+                <p>Первый технологичный клуб Центральной Азии. Мы строим новое наследие, объединяя страсть болельщиков и мощь современных технологий.</p>
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <a href="#men" class="btn btn-primary">Смотреть Состав</a>
+                    <a href="#matches" class="btn btn-outline">Календарь игр</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="container reveal" style="padding: 12rem 0;">
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 8rem; align-items: center;">
+            <div>
+                <h2 class="section-title">Новая Эра<br><span>Кыргызского</span> Футбола</h2>
+                <p style="font-size: 1.3rem; color: var(--text-muted); margin-bottom: 4rem;">
+                    ФК «Азиягол» — это больше чем клуб. Это амбициозный медиа-бренд, который ставит своей целью выход в Лигу Чемпионов AFC и воспитание нового поколения талантов через инновационную систему Академии. Основан в 2025 году в Бишкеке.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="glass-card">
+                        <span style="font-size: 4rem; font-weight: 900; color: var(--accent); display: block; line-height: 1;">2025</span>
+                        <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3em; opacity: 0.5;">Год основания</span>
+                    </div>
+                    <div class="glass-card">
+                        <span style="font-size: 4rem; font-weight: 900; color: var(--primary); display: block; line-height: 1;">LIGA</span>
+                        <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3em; opacity: 0.5;">Премьер Лига</span>
+                    </div>
+                </div>
+            </div>
+            <div style="position: relative;">
+                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&q=80" alt="Stadium" style="width: 100%; border-radius: 4px; filter: saturate(1.5) contrast(1.1); box-shadow: 0 40px 100px -30px var(--primary-glow);">
+                <div class="glass-card" style="position: absolute; bottom: -2rem; left: -2rem; padding: 2rem;">
+                    <span style="font-size: 2rem; font-weight: 900; font-style: italic;">4.5K</span>
+                    <p style="font-size: 0.6rem; text-transform: uppercase; opacity: 0.6;">Вместимость стадиона</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MATCH CENTER (CALENDAR) -->
+    <section id="matches" class="match-center">
+        <div class="container">
+            <span class="hero-kicker reveal">Match Center</span>
+            <h2 class="section-title reveal">Календарь <span>Игр</span></h2>
+            
+            <!-- MAIN MATCH -->
+            <div class="next-match-banner reveal">
+                <div class="team-hero">
+                    <div style="font-size: 5rem; margin-bottom: 1rem;">🇰🇬</div>
+                    <div class="team-name">FC ASIAGOAL</div>
+                </div>
+                <div class="match-details">
+                    <div style="font-size: 0.9rem; font-weight: 900; letter-spacing: 0.3em; opacity: 0.6;">NEXT MATCH • 15 JUNE</div>
+                    <div class="match-vs">VS</div>
+                    <div class="countdown">
+                        <div class="count-box"><span class="count-num">04</span><span class="count-lab">Days</span></div>
+                        <div class="count-box"><span class="count-num">12</span><span class="count-lab">Hrs</span></div>
+                        <div class="count-box"><span class="count-num">45</span><span class="count-lab">Mins</span></div>
+                    </div>
+                </div>
+                <div class="team-hero">
+                    <div style="font-size: 5rem; margin-bottom: 1rem;">🇰🇬</div>
+                    <div class="team-name">DORDY BISHKEK</div>
+                </div>
+            </div>
+
+            <!-- CALENDAR GRID -->
+            <div class="calendar-grid">
+                <!-- Match 1 (Past) -->
+                <div class="cal-card reveal">
+                    <span class="cal-date">28 May 2026 • Premier League</span>
+                    <div class="cal-fixture">
+                        <span>ASIAGOAL</span>
+                        <span class="cal-score win">3 - 1</span>
+                        <span>ALAY</span>
+                    </div>
+                    <div class="cal-foot">
+                        <span style="font-weight: 900; color: #4ade80;">ПОБЕДА</span>
+                        <a href="#" style="color: var(--primary); font-weight: 900; text-decoration: none; font-size: 0.7rem;">ОБЗОР МАТЧА</a>
+                    </div>
+                </div>
+                <!-- Match 2 (Past) -->
+                <div class="cal-card reveal">
+                    <span class="cal-date">21 May 2026 • Premier League</span>
+                    <div class="cal-fixture">
+                        <span>MURAS</span>
+                        <span class="cal-score">1 - 1</span>
+                        <span>ASIAGOAL</span>
+                    </div>
+                    <div class="cal-foot">
+                        <span style="font-weight: 900; opacity: 0.5;">НИЧЬЯ</span>
+                        <a href="#" style="color: var(--primary); font-weight: 900; text-decoration: none; font-size: 0.7rem;">ОБЗОР МАТЧА</a>
+                    </div>
+                </div>
+                <!-- Match 3 (Future) -->
+                <div class="cal-card reveal">
+                    <span class="cal-date">15 June 2026 • Premier League</span>
+                    <div class="cal-fixture">
+                        <span>ASIAGOAL</span>
+                        <span class="cal-score" style="background: transparent;">VS</span>
+                        <span>DORDOI</span>
+                    </div>
+                    <div class="cal-foot">
+                        <span style="font-weight: 900; color: var(--accent);">СКОРО</span>
+                        <a href="#" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.6rem;">BUY TICKET</a>
+                    </div>
+                </div>
+                <!-- Match 4 (Future) -->
+                <div class="cal-card reveal">
+                    <span class="cal-date">22 June 2026 • Premier League</span>
+                    <div class="cal-fixture">
+                        <span>ABDISH-ATA</span>
+                        <span class="cal-score" style="background: transparent;">VS</span>
+                        <span>ASIAGOAL</span>
+                    </div>
+                    <div class="cal-foot">
+                        <span style="font-weight: 900; opacity: 0.5;">ВЫЕЗД</span>
+                        <button class="btn btn-disabled" style="padding: 0.6rem 1.2rem; font-size: 0.6rem;">COMMING SOON</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ACADEMY (DEEP DIVE) -->
+    <section id="academy" class="section-padding container reveal">
+        <span class="hero-kicker">Elite Talent Pool</span>
+        <h2 class="section-title">Академия <span>Asiagoal</span></h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start;">
+            <div>
+                <img src="https://images.unsplash.com/photo-1526232759583-26f173861b4d?auto=format&fit=crop&q=80" alt="Training" style="width: 100%; border-radius: 4px; filter: grayscale(1) contrast(1.2);">
+                <div class="glass-card" style="margin-top: 2rem;">
+                    <h3 style="font-style: italic; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem;">Наша Философия</h3>
+                    <p style="color: var(--text-muted);">Мы объединяем три столпа: Дисциплина, Техника, Ментальность. Наша задача — не просто научить играть в футбол, а создать личность.</p>
+                </div>
+            </div>
+            <div>
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <span class="cal-date" style="color: var(--accent);">Group U10 - U12</span>
+                        <p style="font-size: 0.9rem;">Базовая техника и любовь к мячу. Развитие координации и радости от игры.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 2rem;">
+                        <span class="cal-date" style="color: var(--accent);">Group U14 - U16</span>
+                        <p style="font-size: 0.9rem;">Тактическое мышление и физическая подготовка. Работа над позиционированием.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 2rem;">
+                        <span class="cal-date" style="color: var(--accent);">Group U18</span>
+                        <p style="font-size: 0.9rem;">Подготовка к профессиональному дебюту. Интенсивные тренировки и матчи.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 2rem; border-color: var(--primary);">
+                        <span class="cal-date" style="color: var(--primary);">Elite Path</span>
+                        <p style="font-size: 0.9rem;">Индивидуальные контракты для лучших выпускников академии.</p>
+                    </div>
+                </div>
+                <div class="glass-card" style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="font-size: 2.5rem; font-weight: 900; color: var(--white);">12</span>
+                        <p style="font-size: 0.6rem; text-transform: uppercase; opacity: 0.5;">PRO-тренеров</p>
+                    </div>
+                    <div>
+                        <span style="font-size: 2.5rem; font-weight: 900; color: var(--white);">85%</span>
+                        <p style="font-size: 0.6rem; text-transform: uppercase; opacity: 0.5;">Выпуск в профи</p>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="clip-path: none; padding: 1rem 2rem;">Записаться</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MEN'S TEAM -->
+    <section id="men" class="section-padding container reveal">
+        <span class="hero-kicker">First Team</span>
+        <h2 class="section-title">Мужской <span>Состав</span></h2>
+        
+        <div class="player-grid">
+            <!-- Player 1 -->
+            <div class="player-card">
+                <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&q=80" alt="Player" class="player-img">
+                <span class="player-num">10</span>
+                <div class="player-info">
+                    <span style="color: var(--accent); font-weight: 900; text-transform: uppercase; font-size: 0.7rem;">Нападающий</span>
+                    <h3 style="font-size: 1.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Алмаз Исаков</h3>
+                </div>
+            </div>
+            <!-- Player 2 -->
+            <div class="player-card">
+                <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80" alt="Player" class="player-img">
+                <span class="player-num">07</span>
+                <div class="player-info">
+                    <span style="color: var(--accent); font-weight: 900; text-transform: uppercase; font-size: 0.7rem;">Полузащитник</span>
+                    <h3 style="font-size: 1.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Бакыт Нуров</h3>
+                </div>
+            </div>
+            <!-- Player 3 -->
+            <div class="player-card">
+                <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&q=80" alt="Player" class="player-img">
+                <span class="player-num">04</span>
+                <div class="player-info">
+                    <span style="color: var(--accent); font-weight: 900; text-transform: uppercase; font-size: 0.7rem;">Защитник</span>
+                    <h3 style="font-size: 1.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Мирлан Ороз</h3>
+                </div>
+            </div>
+            <!-- Player 4 -->
+            <div class="player-card">
+                <img src="https://images.unsplash.com/photo-1510566337590-2fc1f21d0faa?auto=format&fit=crop&q=80" alt="Player" class="player-img">
+                <span class="player-num">01</span>
+                <div class="player-info">
+                    <span style="color: var(--accent); font-weight: 900; text-transform: uppercase; font-size: 0.7rem;">Вратарь</span>
+                    <h3 style="font-size: 1.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Руслан Азиз</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coach -->
+        <div class="glass-card" style="margin-top: 4rem; display: grid; grid-template-columns: auto 1fr; gap: 4rem; align-items: center;">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80" alt="Coach" style="width: 250px; height: 350px; object-fit: cover; border-radius: 4px; filter: grayscale(1);">
+            <div>
+                <span class="hero-kicker" style="color: var(--primary);">Head Coach</span>
+                <h3 class="section-title" style="font-size: 3rem; margin-bottom: 2rem;">Игорь Леонов</h3>
+                <p style="color: var(--text-muted); max-width: 700px;">Обладатель лицензии UEFA Pro. Специализируется на агрессивном атакующем футболе и интеграции молодых талантов в основной состав. Строит команду на принципах железной дисциплины и аналитического подхода.</p>
+                <a href="#" class="btn btn-primary" style="margin-top: 2.5rem;">Биография</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. WOMEN'S TEAM & AFC -->
+    <section id="women" class="section-padding reveal">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5rem;">
+                <div>
+                    <span class="hero-kicker">Champions 2024</span>
+                    <h2 class="section-title">Женская <span>Команда</span></h2>
+                </div>
+                <div style="text-align: right; background: var(--accent-glow); padding: 1.5rem 3rem; border: 1px solid var(--accent);">
+                    <span style="display: block; font-size: 1.2rem; font-weight: 900; color: var(--accent);">AFC CHAMPIONS LEAGUE</span>
+                    <span style="font-size: 0.7rem; text-transform: uppercase; font-weight: 800; opacity: 0.8;">DEBUT SEASON 25/26</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+                <div class="glass-card" style="border-color: var(--accent);">
+                    <h3 style="font-size: 1.5rem; font-weight: 900; text-transform: uppercase; font-style: italic; margin-bottom: 2rem;">AFC GROUP C</h3>
+                    <table class="afc-table">
+                        <thead>
+                            <tr><th>POS</th><th>TEAM</th><th>PL</th><th>GD</th><th>PTS</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="pos-1"><td>01</td><td>ASIAGOAL</td><td>03</td><td>+05</td><td>09</td></tr>
+                            <tr><td>02</td><td>KELANA UTD</td><td>03</td><td>+02</td><td>06</td></tr>
+                            <tr><td>03</td><td>ETIHAD CLUB</td><td>03</td><td>-01</td><td>03</td></tr>
+                            <tr><td>04</td><td>LION CITY</td><td>03</td><td>-06</td><td>00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="player-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="player-card" style="height: 400px; border-color: var(--accent);">
+                        <img src="https://images.unsplash.com/photo-1544717297-fa95b3ee51f3?auto=format&fit=crop&q=80" alt="Player" class="player-img">
+                        <div class="player-info">
+                            <span style="color: var(--accent); font-weight: 900; font-size: 0.6rem;">MIDFIELD</span>
+                            <h4 style="font-weight: 900; text-transform: uppercase;">Айжан Курман</h4>
+                        </div>
+                    </div>
+                    <div class="player-card" style="height: 400px; border-color: var(--accent);">
+                        <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&q=80" alt="Player" class="player-img">
+                        <div class="player-info">
+                            <span style="color: var(--accent); font-weight: 900; font-size: 0.6rem;">STRIKER</span>
+                            <h4 style="font-weight: 900; text-transform: uppercase;">Мээрим Саид</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SPONSORS & CONTACTS -->
+    <section id="sponsors" class="section-padding container reveal">
+        <span class="hero-kicker">Elite Partners</span>
+        <h2 class="section-title">Наши <span>Спонсоры</span></h2>
+        
+        <div class="glass-card" style="border-color: var(--primary); margin-bottom: 4rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center;">
+            <div style="text-align: center;">
+                <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 900; letter-spacing: 0.5em; margin-bottom: 2rem; display: block;">General Partner</span>
+                <div style="font-size: 4rem; font-weight: 900; font-style: italic; color: var(--white);">Mbulak.kg</div>
+                <div style="margin-top: 2rem; width: 100px; height: 4px; background: var(--primary); margin-left: auto; margin-right: auto;"></div>
+            </div>
+            <div>
+                <h3 style="font-weight: 900; text-transform: uppercase; font-style: italic; margin-bottom: 2rem;">Почему с нами выгодно?</h3>
+                <ul style="list-style: none; display: grid; gap: 1.5rem;">
+                    <li style="display: flex; gap: 1.5rem; align-items: center;">
+                        <span style="color: var(--accent); font-weight: 900; font-size: 1.5rem;">01</span>
+                        <span>Аудитория более 500,000 вовлеченных болельщиков в месяц.</span>
+                    </li>
+                    <li style="display: flex; gap: 1.5rem; align-items: center;">
+                        <span style="color: var(--accent); font-weight: 900; font-size: 1.5rem;">02</span>
+                        <span>Международное присутствие через Лигу Чемпионов AFC.</span>
+                    </li>
+                    <li style="display: flex; gap: 1.5rem; align-items: center;">
+                        <span style="color: var(--accent); font-weight: 900; font-size: 1.5rem;">03</span>
+                        <span>Социальная ответственность через поддержку детской академии.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sponsor-grid">
+            <div class="sponsor-item">Nike</div>
+            <div class="sponsor-item">Red Bull</div>
+            <div class="sponsor-item">Kyrgyz Air</div>
+            <div class="sponsor-item">Demir Bank</div>
+        </div>
+
+        <!-- Feedback Form -->
+        <div style="margin-top: 8rem; display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem;">
+            <div>
+                <h2 class="section-title" style="font-size: 3rem;">Стать <span>Партнером</span></h2>
+                <p style="color: var(--text-muted);">Оставьте заявку, и наш коммерческий отдел свяжется с вами в течение 24 часов для обсуждения условий сотрудничества.</p>
+                <div style="margin-top: 4rem;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <span style="display: block; font-size: 0.6rem; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.5rem;">Office</span>
+                        <span>Бишкек, пр. Манаса 101/1</span>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.6rem; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.5rem;">Email</span>
+                        <span>partnership@fcasiagoal.kg</span>
+                    </div>
+                </div>
+            </div>
+            <form class="glass-card" style="display: grid; gap: 2rem;">
+                <input type="text" placeholder="ИМЯ" style="background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; color: white; font-weight: 800;">
+                <input type="email" placeholder="EMAIL" style="background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; color: white; font-weight: 800;">
+                <input type="text" placeholder="КОМПАНИЯ" style="background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; color: white; font-weight: 800;">
+                <textarea placeholder="СООБЩЕНИЕ" style="background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 1.5rem 0; color: white; font-weight: 800; min-height: 100px;"></textarea>
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Стать Партнером</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding: 6rem 0; border-top: 1px solid var(--border); margin-top: 10rem;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 3rem;">
+            <div>
+                <a href="#" class="logo">ASIAGOAL<span>.</span></a>
+                <p style="font-size: 0.7rem; opacity: 0.4; margin-top: 1rem; letter-spacing: 0.1em;">© 2026 FC ASIAGOAL. ALL RIGHTS RESERVED.</p>
+            </div>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#" style="color: white; text-decoration: none; font-weight: 900; font-size: 0.8rem; text-transform: uppercase;">Instagram</a>
+                <a href="#" style="color: white; text-decoration: none; font-weight: 900; font-size: 0.8rem; text-transform: uppercase;">YouTube</a>
+                <a href="#" style="color: white; text-decoration: none; font-weight: 900; font-size: 0.8rem; text-transform: uppercase;">Telegram</a>
+            </div>
+            <a href="#" class="btn btn-outline" style="padding: 0.8rem 1.5rem; clip-path: none; font-size: 0.6rem;">Back to Top</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar behavior
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Burger menu
+        const burger = document.getElementById('burgerBtn');
+        const overlay = document.getElementById('mobileOverlay');
+        burger.addEventListener('click', () => {
+            overlay.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+
+        // Reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
